@@ -58,6 +58,13 @@ def edit_todo(request,srno):
     return render(request, r'todo\edit_todo.html',{'res' : res})
 
 
+def delete_todo(request,srno):
+    print(srno)
+    obj=Todo.objects.get(srno=srno)
+    obj.delete()
+    return redirect('/todopage')
+
+
 def signout(request):
     logout(request)
     return redirect('/login')
