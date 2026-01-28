@@ -35,7 +35,11 @@ def logIn(request):
 
 def todo(request):
     if request.method=='POST':
-        pass
+        title=request.POST.get('title')
+        task=Todo(title=title, user=request.user)
+        task.save()
+        res=Todo.objects.filter(user=request.user).order_by('-date')
+        return redirect('todo_page/', {'res' : res})
 
     return render(request, r'todo\todo.html')
 
