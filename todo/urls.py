@@ -23,5 +23,6 @@ urlpatterns = [
     path('login/', views.logIn),
     path('todo_page/',views.todo),
     path('signout/',views.signout, name= 'signout'),
+    path('edit_todo/<int:srno>',views.edit_todo, name='edit todo'),
     path('admin/', admin.site.urls),
 ]
